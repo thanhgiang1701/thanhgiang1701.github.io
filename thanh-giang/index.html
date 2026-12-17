@@ -64,13 +64,13 @@ window.THIEP = {
   chuCai: { coDau: "G", chuRe: "T" },
 
   // Bốn bản của thiệp = hai lựa chọn dưới đây. Mỗi link trên mạng là một tổ hợp.
-  tenTren: "chure",                   // "codau": tên cô dâu ở trên · "chure": tên chú rể ở trên
+  tenTren: "chure",                   // "codau": tên cô dâu và nhà gái đứng trước · "chure": tên chú rể và nhà trai đứng trước
   ban: "doi",                         // "doi": hai bạn đi mời (của chúng tôi) · "bm": các mẹ đi mời (của hai con chúng tôi)
   ngayCuoi: "2027-01-17T11:00",       // giờ Việt Nam; lịch tháng, thứ, đếm ngược và ngày âm lịch tự tính theo ngày này
   amLich: "",                         // để trống: tự tính. Muốn tự ghi thì điền vào đây.
 
   nhaGai:  ["Ông Đinh Tuấn Anh", "Bà Nguyễn Thị Lan Hương"],
-  nhaTrai: ["Bà Phạm Tuyết Thu"],
+  nhaTrai: ["Bà Phạm Thị Tuyết Thu"],
 
   tiec: {
     // Hai câu lời mời, chọn theo mục "ban" ở trên
@@ -135,8 +135,8 @@ window.THIEP = {
 .bia .tulip{position:absolute;top:0;right:-34px;width:min(62%,300px);height:auto;pointer-events:none}
 .ngay-doc{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:flex-start;margin-top:max(5vh,26px);font:700 clamp(38px,11.5vw,50px)/1.02 var(--f-so);font-variant-numeric:lining-nums;color:var(--do)}
 .ngay-doc i{display:block;width:1.05em;height:.42em;background:linear-gradient(to top left,transparent calc(50% - .6px),var(--do) calc(50% - .6px),var(--do) calc(50% + .6px),transparent calc(50% + .6px));opacity:.75}
-.bia-ten{position:relative;z-index:1;margin:auto 0;padding:1vh 0;font:400 clamp(46px,14.5vw,68px)/1.2 var(--f-ten);color:var(--do)}
-.bia-ten span{display:block}
+.bia-ten{position:relative;z-index:1;margin:auto 0;padding:1vh 0;font:400 calc(clamp(46px,14.5vw,68px)*var(--co,1))/1.2 var(--f-ten);color:var(--do)}
+.bia-ten span{display:block;white-space:nowrap}
 .bia-ten .b{text-align:right}
 .bia-moi{position:relative;z-index:1;margin-bottom:calc(max(5vh,26px) + var(--day,0px));text-align:center}
 .khach{min-height:2.2em;margin:2px auto 0;padding:0 6px 6px;border-bottom:1.5px dotted var(--chu-nhat);font:400 20px/1.75 var(--f-tay);color:#2E2E2E;overflow-wrap:anywhere;text-transform:none;letter-spacing:0}
@@ -172,16 +172,16 @@ window.THIEP = {
 .moi .tulip{position:absolute;top:-22px;right:-40px;width:min(42%,200px);height:auto;pointer-events:none}
 .moi>*{position:relative}
 .moi .khach{max-width:330px;margin-bottom:22px}
-.ten{margin:26px 0 22px;font:400 clamp(48px,15vw,72px)/1.22 var(--f-ten);color:var(--do);outline:0}
-.ten span{display:block}
+.ten{margin:26px 0 22px;font:400 calc(clamp(48px,15vw,72px)*var(--co,1))/1.22 var(--f-ten);color:var(--do);outline:0}
+.ten span{display:block;white-space:nowrap}
 .ten .a{text-align:left;padding-left:4%}
 .ten .b{text-align:right;padding-right:2%}
-.hang-ngay{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:400px;margin:0 auto}
+.hang-ngay{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(12px*var(--co,1));max-width:400px;margin:0 auto;font-size:calc(1em*var(--co,1))}
 .hang-ngay span{padding:6px 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.hang-ngay b{display:flex;flex-direction:column;align-items:center;font:700 31px/1.05 var(--f-so);font-variant-numeric:lining-nums;color:var(--do)}
+.hang-ngay b{display:flex;flex-direction:column;align-items:center;font:700 calc(31px*var(--co,1))/1.05 var(--f-so);font-variant-numeric:lining-nums;color:var(--do)}
 .hang-ngay b i{font-style:normal}
 .hang-ngay b i+i{font-size:.72em}
-.am{margin-top:10px;font-size:13.5px;letter-spacing:.02em}
+.am{margin-top:10px;font-size:13.5px;letter-spacing:.02em;text-wrap:balance}
 .moi .truoc{margin-top:22px}
 .noi{margin-top:6px;color:var(--do);font:700 21px/1.4 var(--f-chu);letter-spacing:.04em;text-transform:uppercase}
 .noi.rong{font:400 clamp(24px,7.4vw,31px)/1.5 var(--f-rong);letter-spacing:-.01em}
@@ -190,7 +190,7 @@ window.THIEP = {
 .duong:hover{background:var(--do);color:#fff}
 .duong svg{width:13px;height:13px}
 .don-tiep{margin-top:30px}
-.hai-ho{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:stretch;gap:14px 10px;margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
+.hai-ho{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:stretch;gap:14px 18px;margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
 .hai-ho>div{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
 .hai-ho h3{font-size:12px;letter-spacing:.07em;margin-bottom:2px}
 </style>
@@ -208,8 +208,8 @@ window.THIEP = {
   <a class="duong hien" data-duong="tiec" href="https://maps.app.goo.gl/3FpqvPCbGDAb9ZYe9" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.500 9.600 8 16 8 16s5.500-6.400 5.500-10.500A5.500 5.500 0 0 0 8 0zm0 7.700a2.200 2.200 0 1 1 0-4.400 2.200 2.200 0 0 1 0 4.400z"/></svg>Chỉ đường</a>
   <p class="dong don-tiep hien">Rất hân hạnh được đón tiếp!</p>
   <div class="hai-ho hien">
-    <div><h3>Nhà gái</h3><div id="nha-gai"><p>Ông Đinh Tuấn Anh</p><p>Bà Nguyễn Thị Lan Hương</p></div></div>
-    <div><h3>Nhà trai</h3><div id="nha-trai"><p>Bà Phạm Tuyết Thu</p></div></div>
+    <div id="ho-gai"><h3>Nhà gái</h3><div id="nha-gai"><p>Ông Đinh Tuấn Anh</p><p>Bà Nguyễn Thị Lan Hương</p></div></div>
+    <div id="ho-trai"><h3>Nhà trai</h3><div id="nha-trai"><p>Bà Phạm Thị Tuyết Thu</p></div></div>
   </div>
 </section>
 
@@ -249,7 +249,7 @@ window.THIEP = {
 .lich{position:relative;padding:30px 22px 56px 0;min-height:470px}
 .lich .tulip{position:absolute;left:-10px;top:0;width:min(38%,180px);height:auto;pointer-events:none}
 .lich-trong{position:relative;width:min(70%,300px);margin-left:auto;text-align:center}
-.save{position:relative;font:400 clamp(38px,11.8vw,56px)/1.1 var(--f-save);color:var(--do);white-space:nowrap;margin-left:-4%}
+.save{position:relative;font:400 calc(clamp(38px,11.8vw,56px)*var(--co,1))/1.1 var(--f-save);color:var(--do);white-space:nowrap;margin-left:-4%}
 .thang{margin-top:8px;font:400 13px/1.6 var(--f-so);font-variant-numeric:lining-nums;letter-spacing:.2em;text-transform:uppercase}
 .luoi{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;margin-top:8px;font:400 14.5px/1 var(--f-so);font-variant-numeric:lining-nums tabular-nums}
 .luoi span{display:flex;align-items:center;justify-content:center;height:33px}
@@ -343,7 +343,7 @@ window.THIEP = {
 <style>
 .ket{padding:14px 30px calc(70px + var(--day,0px));text-align:center}
 .ket .luon{display:block;width:150px;height:28px;margin:0 auto 20px;color:var(--do)}
-.ket .ten-ket{margin-top:18px;font:400 clamp(25px,7.6vw,38px)/1.3 var(--f-ten);color:var(--do);white-space:nowrap}
+.ket .ten-ket{margin-top:18px;font:400 calc(clamp(25px,7.6vw,38px)*var(--co,1))/1.3 var(--f-ten);color:var(--do);white-space:nowrap}
 </style>
 <footer class="ket hien">
   <svg class="luon" viewBox="0 0 162 28" aria-hidden="true"><use href="#luon"/></svg>
@@ -455,6 +455,10 @@ html.xem-thu{--day:46px}
     var c = T.chuCai || {}, ten = TT === 'chure' ? [T.chuRe, T.coDau] : [T.coDau, T.chuRe], cc = TT === 'chure' ? [c.chuRe, c.coDau] : [c.coDau, c.chuRe];
     [1, 2].forEach(function (i) { if (ten[i - 1]) set('[data-ten="' + i + '"]', ten[i - 1]); if (cc[i - 1]) set('[data-cc="' + i + '"]', cc[i - 1]); });
     if (ten[0] && ten[1]) doc.title = 'Thiệp mời cưới · ' + ten[0] + ' & ' + ten[1];
+    // Hai họ đi theo thứ tự tên: tên chú rể ở trên thì nhà trai đứng trước (bên trái, hoặc ở trên khi màn hình hẹp xếp chồng)
+    var gai = $('#ho-gai'), trai = $('#ho-trai');
+    if (gai && trai) { var cha = gai.parentNode; cha.appendChild(TT === 'chure' ? trai : gai); cha.appendChild(TT === 'chure' ? gai : trai); }
+    vuaCo();
   }
   function dien() {
     $$('[data-f]').forEach(function (el) { var v = lay(T, el.getAttribute('data-f')); if (v != null && v !== '') chiaDong(el, v); });
@@ -524,6 +528,27 @@ html.xem-thu{--day:46px}
   var TT = qs.get('tt') === 're' ? 'chure' : qs.get('tt') === 'dau' ? 'codau' : (T.tenTren === 'chure' ? 'chure' : 'codau');
   var K = { ma: gon(qs.get('g'), 24).replace(/[^A-Za-z0-9_-]/g, ''), ten: gon(qs.get('t') || qs.get('khach'), 80), loiMoi: gon(qs.get('m'), 60) };
   // Thu cỡ chữ để tên nằm gọn trên một dòng; tên quá dài thì xuống dòng ở cỡ nhỏ nhất
+  // Máy để cỡ chữ lớn hoặc màn hình hẹp: thu nhỏ dần (biến --co) cho tới khi tên hai bạn và hàng ngày giờ
+  // vừa bề ngang, để không bị cắt ở mép hay rớt nửa tên xuống dòng
+  function rongChu(el) { var r = doc.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }
+  function vuaCo() {
+    var mep = ($('.trang') || doc.body).getBoundingClientRect().right - 4;
+    [['.bia-ten', 1], ['.ten', 1], ['.ten-ket', 0], ['.hang-ngay', 0], ['.save', 0]].forEach(function (c) {
+      $$(c[0]).forEach(function (el) {
+        var k = 1, con = c[1] ? [].slice.call(el.children) : [el];
+        el.style.setProperty('--co', '1');
+        function tran() {
+          return con.some(function (d) {
+            if (c[0] === '.hang-ngay') return d.scrollWidth > d.clientWidth + 1;
+            if (c[0] === '.save') { var r = doc.createRange(); r.selectNodeContents(d); return r.getBoundingClientRect().right > mep; }
+            var cs = getComputedStyle(d);
+            return rongChu(d) > d.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1;
+          });
+        }
+        while (k > 0.6 && tran()) { k -= 0.02; el.style.setProperty('--co', k.toFixed(2)); }
+      });
+    });
+  }
   function vuaKhach() {
     $$('[data-khach]').forEach(function (el) {
       var s = el.firstElementChild, c = +el.getAttribute('data-lon') || 21, rong = el.clientWidth - 12;
@@ -604,7 +629,7 @@ html.xem-thu{--day:46px}
     var c = $('#bia'); if (!c || c.classList.contains('mo')) return;
     var giam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     c.classList.add('mo'); root.classList.remove('khoa'); window.scrollTo(0, 0); quanSat();
-    setTimeout(function () { c.classList.add('xong'); vuaKhach(); var h = $('#ten'); if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} } }, giam ? 60 : 1250);
+    setTimeout(function () { c.classList.add('xong'); vuaKhach(); vuaCo(); var h = $('#ten'); if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} } }, giam ? 60 : 1250);
   }
 
   function thanhThu() {
@@ -627,8 +652,8 @@ html.xem-thu{--day:46px}
   if (T.xemThu && !K.ten && !K.ma) K.ten = gon(T.khachThu, 80);
   dien(); datThuTu(TT); datBan(BAN); veLich(); dem(); veAlbum(); datKhach(K.ten); hoiDap(); thanhThu();
   $('#bia').addEventListener('click', moBia);
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(vuaKhach);
-  window.addEventListener('resize', vuaKhach);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { vuaKhach(); vuaCo(); });
+  window.addEventListener('resize', function () { vuaKhach(); vuaCo(); });
 })();
 </script>
 </body>
