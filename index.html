@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thiệp cưới Hương Giang Đức Thành</title>
+<title>Thiệp mời cưới · Hương Giang &amp; Đức Thành</title>
 <meta name="claude:search" content="Thiệp mời cưới online của Hương Giang và Đức Thành, ngày 17.01.2027 tại Hà Nội. Nền trắng, mực đỏ, hoa tulip vẽ nét như thiệp giấy; ghi tên từng khách mời trên dòng chấm, có lịch tháng, đếm ngược, chỉ đường và phiếu xác nhận tham dự. Wedding invitation with RSVP.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -61,7 +61,11 @@ window.THIEP = {
 
   coDau: "Hương Giang",
   chuRe: "Đức Thành",
-  chuCai: ["G", "T"],
+  chuCai: { coDau: "G", chuRe: "T" },
+
+  // Bốn bản của thiệp = hai lựa chọn dưới đây. Mỗi link trên mạng là một tổ hợp.
+  tenTren: "codau",                   // "codau": tên cô dâu ở trên · "chure": tên chú rể ở trên
+  ban: "doi",                         // "doi": hai bạn đi mời (của chúng tôi) · "bm": các mẹ đi mời (của hai con chúng tôi)
   ngayCuoi: "2027-01-17T11:00",       // giờ Việt Nam; lịch tháng, thứ, đếm ngược và ngày âm lịch tự tính theo ngày này
   amLich: "",                         // để trống: tự tính. Muốn tự ghi thì điền vào đây.
 
@@ -69,7 +73,7 @@ window.THIEP = {
   nhaTrai: ["Bà Phạm Tuyết Thu"],
 
   tiec: {
-    // Hai phiên bản lời mời. Link của khách có &v=bm thì dùng bản bố mẹ mời, còn lại dùng bản hai bạn mời.
+    // Hai câu lời mời, chọn theo mục "ban" ở trên
     loiDan:     "Tới dự bữa cơm thân mật\nmừng lễ\u00A0thành\u00A0hôn của chúng tôi",            // hai bạn đi mời
     loiDanBoMe: "Tới dự bữa cơm thân mật\nmừng lễ\u00A0thành\u00A0hôn của hai con chúng tôi",    // bố mẹ đi mời
     luc: "2027-01-17T11:00",
@@ -151,7 +155,7 @@ window.THIEP = {
   <div class="bia-to">
     <svg class="tulip" viewBox="-262 -70 470 540" aria-hidden="true"><use href="#tulip-ru"/></svg>
     <p class="ngay-doc" aria-hidden="true"><span data-ngay="dd">17</span><i></i><span data-ngay="mm">01</span><i></i><span data-ngay="yy">27</span></p>
-    <p class="bia-ten"><span class="a" data-f="coDau">Hương Giang</span><span class="b" data-f="chuRe">Đức Thành</span></p>
+    <p class="bia-ten"><span class="a" data-ten="1">Hương Giang</span><span class="b" data-ten="2">Đức Thành</span></p>
     <div class="bia-moi">
       <p class="dong" data-loi-moi>Trân trọng kính mời</p>
       <p class="khach" data-khach data-lon="21"><span></span></p>
@@ -195,7 +199,7 @@ window.THIEP = {
   <p class="dong hien" data-loi-moi>Trân trọng kính mời</p>
   <p class="khach hien" data-khach data-lon="22"><span></span></p>
   <p class="dong hien" data-loi-dan><span class="d">Tới dự bữa cơm thân mật</span><span class="d">mừng lễ&nbsp;thành&nbsp;hôn của chúng tôi</span></p>
-  <h1 class="ten hien" id="ten" tabindex="-1"><span class="a" data-f="coDau">Hương Giang</span><span class="b" data-f="chuRe">Đức Thành</span></h1>
+  <h1 class="ten hien" id="ten" tabindex="-1"><span class="a" data-ten="1">Hương Giang</span><span class="b" data-ten="2">Đức Thành</span></h1>
   <div class="hang-ngay hien"><span data-gio="tiec">Vào 11 giờ 00</span><b><i data-ngay="dm">17.01</i><i data-ngay="yyyy">2027</i></b><span data-ngay="thu">Chủ Nhật</span></div>
   <p class="am hien" data-ngay="am">(Tức ngày 10 tháng 12 năm Bính Ngọ)</p>
   <p class="dong truoc hien" data-f="tiec.truoc"><span class="d">Được tổ chức tại tầng 3</span><span class="d">Trung tâm tiệc cưới</span></p>
@@ -218,7 +222,7 @@ window.THIEP = {
 .chu-cai i{font-style:normal;font-size:.62em;line-height:1.35}
 </style>
 <div class="ngan">
-  <p class="chu-cai hien" aria-hidden="true"><span data-f="chuCai.0">G</span><i>&amp;</i><span data-f="chuCai.1">T</span></p>
+  <p class="chu-cai hien" aria-hidden="true"><span data-cc="1">G</span><i>&amp;</i><span data-cc="2">T</span></p>
 </div>
 
 <!-- ======================= ẢNH CƯỚI ======================= -->
@@ -344,7 +348,7 @@ window.THIEP = {
 <footer class="ket hien">
   <svg class="luon" viewBox="0 0 162 28" aria-hidden="true"><use href="#luon"/></svg>
   <p class="dong" data-f="loiKet"><span class="d">Sự hiện diện của quý vị</span><span class="d">là niềm vinh hạnh cho gia đình chúng tôi!</span></p>
-  <p class="ten-ket"><span data-f="coDau">Hương Giang</span> &amp; <span data-f="chuRe">Đức Thành</span></p>
+  <p class="ten-ket"><span data-ten="1">Hương Giang</span> &amp; <span data-ten="2">Đức Thành</span></p>
 </footer>
 
 </main>
@@ -354,7 +358,7 @@ window.THIEP = {
 .thanh-thu span{flex:none}
 .thanh-thu label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .thanh-thu input{flex:1;min-width:0;height:32px;padding:0 9px;border:1px solid #6E5C5E;border-radius:3px;background:#3B2F31;color:#fff;font-size:14px}
-.thanh-thu button{flex:none;height:32px;padding:0 9px;font-size:12px;border:1px solid #6E5C5E;border-radius:3px;background:transparent;color:#F4ECE9;cursor:pointer}
+.thanh-thu button{flex:none;height:32px;padding:0 7px;font-size:11.5px;border:1px solid #6E5C5E;border-radius:3px;background:transparent;color:#F4ECE9;cursor:pointer}
 html.xem-thu{--day:46px}
 </style>
 
@@ -445,6 +449,13 @@ html.xem-thu{--day:46px}
     var t = T.tiec || {}, v = (BAN === 'bm' && t.loiDanBoMe) || t.loiDan;
     if (v) $$('[data-loi-dan]').forEach(function (el) { chiaDong(el, v); });
   }
+  // Thứ tự tên: 'codau' = tên cô dâu ở trên, 'chure' = tên chú rể ở trên. Chữ lồng và lời kết đổi theo.
+  function datThuTu(tt) {
+    TT = tt === 'chure' ? 'chure' : 'codau';
+    var c = T.chuCai || {}, ten = TT === 'chure' ? [T.chuRe, T.coDau] : [T.coDau, T.chuRe], cc = TT === 'chure' ? [c.chuRe, c.coDau] : [c.coDau, c.chuRe];
+    [1, 2].forEach(function (i) { if (ten[i - 1]) set('[data-ten="' + i + '"]', ten[i - 1]); if (cc[i - 1]) set('[data-cc="' + i + '"]', cc[i - 1]); });
+    if (ten[0] && ten[1]) doc.title = 'Thiệp mời cưới · ' + ten[0] + ' & ' + ten[1];
+  }
   function dien() {
     $$('[data-f]').forEach(function (el) { var v = lay(T, el.getAttribute('data-f')); if (v != null && v !== '') chiaDong(el, v); });
     var n = tachNgay(T.ngayCuoi);
@@ -466,7 +477,6 @@ html.xem-thu{--day:46px}
       var o = $(c[0]); if (!o || !c[1]) return; o.textContent = '';
       c[1].forEach(function (ten) { if (ten) o.appendChild(tao('p', '', ten)); });
     });
-    if (T.coDau && T.chuRe) doc.title = 'Thiệp mời cưới · ' + T.coDau + ' & ' + T.chuRe;
     if (T.hanHoiDap) { var h = $('#hd-han'); h.textContent = T.hanHoiDap; h.hidden = false; }
   }
 
@@ -509,7 +519,9 @@ html.xem-thu{--day:46px}
 
   /* ---------- Tên khách và phiên bản: lấy từ đường link ?g=MÃ&t=TÊN&m=LỜI MỜI&v=bm ---------- */
   var qs; try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; } }; }
-  var BAN = qs.get('v') === 'bm' ? 'bm' : 'doi';
+  // Mặc định lấy theo khối THIEP; link có thể ghi đè bằng &v=bm / &v=doi và &tt=re / &tt=dau
+  var BAN = qs.get('v') === 'bm' ? 'bm' : qs.get('v') === 'doi' ? 'doi' : (T.ban === 'bm' ? 'bm' : 'doi');
+  var TT = qs.get('tt') === 're' ? 'chure' : qs.get('tt') === 'dau' ? 'codau' : (T.tenTren === 'chure' ? 'chure' : 'codau');
   var K = { ma: gon(qs.get('g'), 24).replace(/[^A-Za-z0-9_-]/g, ''), ten: gon(qs.get('t') || qs.get('khach'), 80), loiMoi: gon(qs.get('m'), 60) };
   // Thu cỡ chữ để tên nằm gọn trên một dòng; tên quá dài thì xuống dòng ở cỡ nhỏ nhất
   function vuaKhach() {
@@ -599,20 +611,21 @@ html.xem-thu{--day:46px}
     if (!T.xemThu) return;
     root.classList.add('xem-thu');
     var b = tao('div', 'thanh-thu');
-    b.innerHTML = '<span>Xem thử</span><label for="thu-ten">Tên khách để xem thử</label>'
-      + '<input type="text" id="thu-ten" maxlength="80" autocomplete="off" placeholder="Gõ tên khách">'
-      + '<button type="button" id="thu-ban"></button><button type="button" id="thu-an">Ẩn</button>';
+    b.innerHTML = '<label for="thu-ten">Tên khách để xem thử</label>'
+      + '<input type="text" id="thu-ten" maxlength="80" autocomplete="off" placeholder="Tên khách">'
+      + '<button type="button" id="thu-tt"></button><button type="button" id="thu-ban"></button><button type="button" id="thu-an">Ẩn</button>';
     doc.body.appendChild(b);
     $('#thu-ten').value = K.ten;
     $('#thu-ten').addEventListener('input', function () { datKhach(this.value); });
-    function nhan() { $('#thu-ban').textContent = BAN === 'bm' ? 'Bản: bố mẹ mời' : 'Bản: hai bạn mời'; }
+    function nhan() { $('#thu-ban').textContent = BAN === 'bm' ? 'Các mẹ mời' : 'Hai bạn mời'; $('#thu-tt').textContent = TT === 'chure' ? 'Chú rể trên' : 'Cô dâu trên'; }
+    $('#thu-tt').addEventListener('click', function () { datThuTu(TT === 'chure' ? 'codau' : 'chure'); nhan(); });
     $('#thu-ban').addEventListener('click', function () { datBan(BAN === 'bm' ? 'doi' : 'bm'); nhan(); });
     nhan();
     $('#thu-an').addEventListener('click', function () { b.parentNode.removeChild(b); root.classList.remove('xem-thu'); });
   }
 
   if (T.xemThu && !K.ten && !K.ma) K.ten = gon(T.khachThu, 80);
-  dien(); datBan(BAN); veLich(); dem(); veAlbum(); datKhach(K.ten); hoiDap(); thanhThu();
+  dien(); datThuTu(TT); datBan(BAN); veLich(); dem(); veAlbum(); datKhach(K.ten); hoiDap(); thanhThu();
   $('#bia').addEventListener('click', moBia);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(vuaKhach);
   window.addEventListener('resize', vuaKhach);
