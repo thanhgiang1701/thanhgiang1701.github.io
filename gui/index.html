@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Gửi thiệp mời</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Trang dành cho người đi gửi thiệp. Toàn bộ tên khách, link và ảnh nằm trong các tệp đã khoá (thư mục con);
+   chìa khoá là phần sau dấu # của đường link, không gửi lên máy chủ. Không có đúng link thì trang không hiện gì. */
+:root{--nen:#FFFFFF;--nen-2:#F7F3F2;--chu:#2B2526;--chu-nhat:#6E6465;--ke:#E6DFDD;--do:#A02F38;--do-nen:#F8EAEB;
+  --f-de:"Playfair Display",Georgia,"Times New Roman",serif;--f-than:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--nen);color:var(--chu);font:400 17px/1.55 var(--f-than);padding:22px 16px 90px}
+main{max-width:720px;margin:0 auto}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--do);outline-offset:2px}
+h1{font:700 clamp(28px,7.5vw,38px)/1.15 var(--f-de);color:var(--do);text-wrap:balance}
+.tom{margin-top:10px;color:var(--chu-nhat)}
+.tom b{font-weight:600;color:var(--chu)}
+.cach{margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--nen-2);font-size:16px}
+.cach ol{padding-left:22px}
+.cach li+li{margin-top:4px}
+.muc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.muc a{padding:8px 14px;border:1px solid var(--ke);border-radius:999px;color:var(--chu);font-size:15px;text-decoration:none}
+.nhom{margin-top:34px}
+.nhom h2{font:700 23px/1.25 var(--f-de);text-wrap:balance}
+.nhom h2 small{display:block;margin-top:2px;font:400 14px/1.4 var(--f-than);color:var(--chu-nhat)}
+.khach{display:grid;grid-template-columns:84px 1fr;gap:6px 14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--ke)}
+.hinh{grid-row:1 / span 3;width:84px;height:108px;padding:0;border:1px solid var(--ke);border-radius:5px;overflow:hidden;background:var(--nen-2);cursor:zoom-in}
+.hinh img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ten{font-weight:600;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.phu{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--chu-nhat);font-size:14px}
+.the{padding:2px 10px;border-radius:999px;background:var(--do-nen);color:var(--do);font-weight:500;white-space:nowrap}
+.nut-hang{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border:1px solid var(--do);border-radius:6px;background:var(--do);color:#fff;font:500 16px/1.2 var(--f-than);text-decoration:none;cursor:pointer}
+.nut.phu-nut{background:transparent;color:var(--do)}
+.nut[disabled]{opacity:.55}
+.mo{grid-column:2;font-size:15px;color:var(--do)}
+#trang-thai{margin-top:26px;padding:18px;border-radius:8px;background:var(--nen-2);font-size:17px}
+#bao{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:8px;background:var(--chu);color:#fff;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.3);z-index:6}
+#xem{width:min(96vw,520px);max-height:96vh;margin:auto;padding:0;border:1px solid var(--ke);border-radius:10px;background:var(--nen);color:var(--chu);overflow:hidden}
+#xem::backdrop{background:rgba(20,14,15,.65)}
+.xem-dau{padding:12px 14px;border-bottom:1px solid var(--ke)}
+.xem-dau h2{font:600 17px/1.3 var(--f-than);overflow-wrap:anywhere}
+.xem-dau p{margin-top:2px;font-size:14px;color:var(--chu-nhat)}
+.xem-dau .nut-hang{margin-top:10px}
+.xem-than{max-height:calc(96vh - 150px);min-height:160px;overflow:auto;background:#fff}
+.xem-than img{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Gửi thiệp mời</h1>
+  <p id="trang-thai" role="status">Đang mở danh sách khách…</p>
+  <div id="noi-dung" hidden>
+    <p class="tom" id="tom"></p>
+    <div class="cach">
+      <ol>
+        <li>Bấm <b>Xem và gửi ảnh</b> để mở ảnh thiệp có tên khách, rồi bấm gửi hoặc lưu về máy.</li>
+        <li>Bấm <b>Chép link</b>, mở Zalo và dán vào tin nhắn cho khách. Link mở ra thiệp online có tên khách.</li>
+      </ol>
+    </div>
+    <nav class="muc" id="muc" aria-label="Các nhóm"></nav>
+    <div id="ds"></div>
+  </div>
+</main>
+<p id="bao" role="status" aria-live="polite" hidden></p>
+<dialog id="xem" aria-labelledby="xem-ten">
+  <div class="xem-dau">
+    <h2 id="xem-ten"></h2>
+    <p id="xem-goi">Đang mở ảnh…</p>
+    <div class="nut-hang"><button type="button" class="nut" id="xem-gui" hidden>Gửi ảnh</button><button type="button" class="nut phu-nut" id="xem-luu" hidden>Lưu về máy</button><button type="button" class="nut phu-nut" id="xem-dong">Đóng</button></div>
+  </div>
+  <div class="xem-than"><img id="xem-hinh" alt=""></div>
+</dialog>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); }, tt = $('#trang-thai'), bao = $('#bao'), hop = $('#xem'), hen;
+  var khoa = null, bo = '', dem = {}, dang = null;          // khoá giải mã · thư mục dữ liệu · ảnh đã mở · khách đang xem
+  function noi(t) { bao.textContent = t; bao.hidden = false; clearTimeout(hen); hen = setTimeout(function () { bao.hidden = true; }, 4500); }
+  function loi(t) { tt.textContent = t; tt.hidden = false; $('#noi-dung').hidden = true; }
+  function tao(the, lop, chu) { var e = document.createElement(the); if (lop) e.className = lop; if (chu != null) e.textContent = chu; return e; }
+  function tuB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  // Mỗi tệp đã khoá: 12 byte đầu là số dùng một lần, phần còn lại là nội dung (AES-GCM)
+  async function mo(duong) {
+    var r = await fetch(bo + '/' + duong, { cache: 'force-cache' }); if (!r.ok) throw new Error('tai');
+    var d = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, khoa, d.subarray(12));
+  }
+  async function anh(loai, ma, kieu) { var k = loai + ma; if (!dem[k]) dem[k] = mo(loai + '/' + ma + '.bin').then(function (b) { return new Blob([b], { type: kieu }); }); return dem[k]; }
+
+  function ve(d) {
+    document.title = 'Gửi thiệp mời · ' + d.tieuDe;
+    $('h1').textContent = d.tieuDe;
+    var tong = d.nhom.reduce(function (n, g) { return n + g.khach.length; }, 0), tom = $('#tom');
+    tom.appendChild(tao('b', '', tong + ' khách')); tom.appendChild(document.createTextNode(', ' + d.nhom.length + ' nhóm. Bản thiệp: ')); tom.appendChild(tao('b', '', d.ban)); tom.appendChild(document.createTextNode('.'));
+    var xemAnh = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { xemAnh.unobserve(x.target); nho(x.target); } }); }, { rootMargin: '300px' }) : null;
+    function nho(img) { anh('t', img.dataset.ma, 'image/jpeg').then(function (b) { img.src = URL.createObjectURL(b); }).catch(function () {}); }
+    d.nhom.forEach(function (g, i) {
+      var a = tao('a', '', g.ten + ' (' + g.khach.length + ')'); a.href = '#nhom-' + (i + 1); $('#muc').appendChild(a);
+      var s = tao('section', 'nhom'); s.id = 'nhom-' + (i + 1); var h = tao('h2', '', g.ten); h.appendChild(tao('small', '', g.khach.length + ' khách')); s.appendChild(h);
+      g.khach.forEach(function (k) {
+        var o = tao('div', 'khach'), nut = tao('button', 'hinh'), img = tao('img'); nut.type = 'button'; nut.setAttribute('aria-label', 'Xem ảnh thiệp của ' + k.ten);
+        img.alt = ''; img.width = 84; img.height = 108; img.dataset.ma = k.ma; nut.appendChild(img); nut.addEventListener('click', function () { xem(k); }); o.appendChild(nut);
+        if (xemAnh) xemAnh.observe(img); else nho(img);
+        o.appendChild(tao('p', 'ten', k.ten));
+        var p = tao('p', 'phu'); p.appendChild(tao('span', '', 'Mã ' + k.ma)); p.appendChild(tao('span', 'the', k.nha)); o.appendChild(p);
+        var hang = tao('div', 'nut-hang'), b1 = tao('button', 'nut', 'Xem và gửi ảnh'), b2 = tao('button', 'nut phu-nut', 'Chép link'); b1.type = b2.type = 'button';
+        b1.addEventListener('click', function () { xem(k); }); b2.addEventListener('click', function () { chep(k); }); hang.appendChild(b1); hang.appendChild(b2); o.appendChild(hang);
+        var m = tao('a', 'mo', 'Mở thiệp online của khách này'); m.href = k.link; m.target = '_blank'; m.rel = 'noopener'; o.appendChild(m);
+        s.appendChild(o);
+      });
+      $('#ds').appendChild(s);
+    });
+    tt.hidden = true; $('#noi-dung').hidden = false;
+  }
+
+  async function chep(k) {
+    var xong = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(k.link); xong = true; } } catch (e) {}
+    if (!xong) {   // trình duyệt trong ứng dụng: dùng cách cũ
+      var o = tao('textarea'); o.value = k.link; o.setAttribute('readonly', ''); o.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0'; document.body.appendChild(o);
+      o.focus(); o.select(); o.setSelectionRange(0, o.value.length); try { xong = document.execCommand('copy'); } catch (e) {} o.remove();
+    }
+    noi(xong ? 'Đã chép link của ' + k.ten + '. Mở Zalo và dán vào tin nhắn.' : 'Chưa chép được. Bấm “Mở thiệp online của khách này” rồi chép địa chỉ trên trình duyệt.');
+  }
+
+  async function xem(k) {
+    dang = k; $('#xem-ten').textContent = k.ten; $('#xem-goi').textContent = 'Đang mở ảnh…'; $('#xem-gui').hidden = $('#xem-luu').hidden = true;
+    var hinh = $('#xem-hinh'); hinh.removeAttribute('src'); hinh.alt = 'Ảnh thiệp của ' + k.ten;
+    if (hop.showModal) hop.showModal(); else hop.setAttribute('open', '');
+    try {
+      var b = await anh('a', k.ma, 'image/png'); if (dang !== k) return;
+      k.tepAnh = new File([b], 'Thiệp mời - ' + k.ten + '.png', { type: 'image/png' }); k.diaChi = k.diaChi || URL.createObjectURL(b); hinh.src = k.diaChi;
+      var guiDuoc = !!(navigator.canShare && navigator.canShare({ files: [k.tepAnh] }));
+      $('#xem-gui').hidden = !guiDuoc; $('#xem-luu').hidden = false;
+      $('#xem-goi').textContent = guiDuoc ? 'Bấm “Gửi ảnh” rồi chọn Zalo và người nhận.' : 'Bấm “Lưu về máy”, hoặc bấm giữ vào ảnh để lưu, rồi gửi qua Zalo.';
+    } catch (e) { if (dang === k) $('#xem-goi').textContent = 'Không mở được ảnh. Kiểm tra mạng rồi thử lại.'; }
+  }
+  function dong() { dang = null; if (hop.close) hop.close(); else hop.removeAttribute('open'); }
+  $('#xem-dong').addEventListener('click', dong);
+  hop.addEventListener('click', function (e) { if (e.target === hop) dong(); });
+  $('#xem-gui').addEventListener('click', function () {
+    var k = dang; if (!k || !k.tepAnh) return;
+    navigator.share({ files: [k.tepAnh] }).catch(function (e) { if (e && e.name !== 'AbortError') noi('Không gửi trực tiếp được. Bấm “Lưu về máy” rồi gửi ảnh qua Zalo.'); });
+  });
+  $('#xem-luu').addEventListener('click', function () {
+    var k = dang; if (!k || !k.diaChi) return;
+    var a = tao('a'); a.href = k.diaChi; a.download = k.tepAnh.name; document.body.appendChild(a); a.click(); a.remove();
+    noi('Đã tải ảnh về máy. Nếu không thấy, bấm giữ vào ảnh và chọn lưu ảnh.');
+  });
+
+  (async function () {
+    var ma = (location.hash || '').replace(/^#/, ''); if (!ma) { try { ma = new URLSearchParams(location.search).get('k') || ''; } catch (e) {} }
+    var m = /^([a-z0-9]{1,12})\.([A-Za-z0-9_-]{16,64})$/.exec(ma);
+    if (!m) return loi('Đường link chưa đầy đủ. Bạn hãy mở lại đúng đường link đã được gửi, có cả phần sau dấu #.');
+    if (!(window.crypto && crypto.subtle)) return loi('Trình duyệt này không mở được trang. Bạn hãy mở đường link bằng Chrome hoặc Safari.');
+    bo = m[1];
+    try { khoa = await crypto.subtle.importKey('raw', tuB64(m[2]), 'AES-GCM', false, ['decrypt']); } catch (e) { return loi('Đường link không đúng hoặc đã bị cắt bớt. Bạn hãy mở lại đúng đường link đã được gửi.'); }
+    var th;
+    try { th = await mo('d.bin'); } catch (e) { return loi(e && e.message === 'tai' ? 'Không tải được danh sách. Bạn kiểm tra mạng rồi mở lại đường link.' : 'Đường link không đúng hoặc đã bị cắt bớt. Bạn hãy mở lại đúng đường link đã được gửi.'); }
+    try { ve(JSON.parse(new TextDecoder().decode(th))); } catch (e) { loi('Danh sách bị lỗi. Bạn báo lại cho người gửi link.'); }
+  })();
+})();
+</script>
+</body>
+</html>
