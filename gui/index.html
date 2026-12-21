@@ -22,6 +22,7 @@ main{max-width:720px;margin:0 auto}
 h1{font:700 clamp(28px,7.5vw,38px)/1.15 var(--f-de);color:var(--do);text-wrap:balance}
 .tom{margin-top:10px;color:var(--chu-nhat)}
 .tom b{font-weight:600;color:var(--chu)}
+.cap-nhat{margin-top:4px;font-size:14px;color:var(--chu-nhat)}
 .cach{margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--nen-2);font-size:16px}
 .cach ol{padding-left:22px}
 .cach li+li{margin-top:4px}
@@ -60,6 +61,7 @@ h1{font:700 clamp(28px,7.5vw,38px)/1.15 var(--f-de);color:var(--do);text-wrap:ba
   <p id="trang-thai" role="status">Đang mở danh sách khách…</p>
   <div id="noi-dung" hidden>
     <p class="tom" id="tom"></p>
+    <p class="cap-nhat" id="cap-nhat" hidden></p>
     <div class="cach">
       <ol>
         <li>Bấm <b>Xem và gửi ảnh</b> để mở ảnh thiệp có tên khách, rồi bấm gửi hoặc lưu về máy.</li>
@@ -89,18 +91,23 @@ h1{font:700 clamp(28px,7.5vw,38px)/1.15 var(--f-de);color:var(--do);text-wrap:ba
   function tao(the, lop, chu) { var e = document.createElement(the); if (lop) e.className = lop; if (chu != null) e.textContent = chu; return e; }
   function tuB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   // Mỗi tệp đã khoá: 12 byte đầu là số dùng một lần, phần còn lại là nội dung (AES-GCM)
-  async function mo(duong) {
-    var r = await fetch(bo + '/' + duong, { cache: 'force-cache' }); if (!r.ok) throw new Error('tai');
+  // Danh sách (d.bin) luôn tải mới từ máy chủ, không dùng bản trình duyệt đã lưu, để ai mở lại trang cũng thấy danh sách mới nhất.
+  // Ảnh thì được lưu tạm, nhưng địa chỉ có kèm dấu phiên bản lấy từ danh sách: ảnh đổi thì địa chỉ đổi theo.
+  async function mo(duong, luonMoi) {
+    var r = await fetch(bo + '/' + duong + (luonMoi ? '?_=' + Date.now() : ''), luonMoi ? { cache: 'no-store' } : {}); if (!r.ok) throw new Error('tai');
     var d = new Uint8Array(await r.arrayBuffer());
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, khoa, d.subarray(12));
   }
-  async function anh(loai, ma, kieu) { var k = loai + ma; if (!dem[k]) dem[k] = mo(loai + '/' + ma + '.bin').then(function (b) { return new Blob([b], { type: kieu }); }); return dem[k]; }
+  var phienBan = {};
+  async function anh(loai, ma, kieu) { var k = loai + ma; if (!dem[k]) dem[k] = mo(loai + '/' + ma + '.bin' + (phienBan[k] ? '?v=' + phienBan[k] : '')).then(function (b) { return new Blob([b], { type: kieu }); }); return dem[k]; }
 
   function ve(d) {
     document.title = 'Gửi thiệp mời · ' + d.tieuDe;
     $('h1').textContent = d.tieuDe;
     var tong = d.nhom.reduce(function (n, g) { return n + g.khach.length; }, 0), tom = $('#tom');
     tom.appendChild(tao('b', '', tong + ' khách')); tom.appendChild(document.createTextNode(', ' + d.nhom.length + ' nhóm. Bản thiệp: ')); tom.appendChild(tao('b', '', d.ban)); tom.appendChild(document.createTextNode('.'));
+    if (d.capNhat) { $('#cap-nhat').textContent = 'Danh sách cập nhật lúc ' + d.capNhat + '.'; $('#cap-nhat').hidden = false; }
+    d.nhom.forEach(function (g) { g.khach.forEach(function (k) { phienBan['t' + k.ma] = k.vt; phienBan['a' + k.ma] = k.va; }); });
     var xemAnh = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { xemAnh.unobserve(x.target); nho(x.target); } }); }, { rootMargin: '300px' }) : null;
     function nho(img) { anh('t', img.dataset.ma, 'image/jpeg').then(function (b) { img.src = URL.createObjectURL(b); }).catch(function () {}); }
     d.nhom.forEach(function (g, i) {
@@ -165,7 +172,7 @@ h1{font:700 clamp(28px,7.5vw,38px)/1.15 var(--f-de);color:var(--do);text-wrap:ba
     bo = m[1];
     try { khoa = await crypto.subtle.importKey('raw', tuB64(m[2]), 'AES-GCM', false, ['decrypt']); } catch (e) { return loi('Đường link không đúng hoặc đã bị cắt bớt. Bạn hãy mở lại đúng đường link đã được gửi.'); }
     var th;
-    try { th = await mo('d.bin'); } catch (e) { return loi(e && e.message === 'tai' ? 'Không tải được danh sách. Bạn kiểm tra mạng rồi mở lại đường link.' : 'Đường link không đúng hoặc đã bị cắt bớt. Bạn hãy mở lại đúng đường link đã được gửi.'); }
+    try { th = await mo('d.bin', true); } catch (e) { return loi(e && e.message === 'tai' ? 'Không tải được danh sách. Bạn kiểm tra mạng rồi mở lại đường link.' : 'Đường link không đúng hoặc đã bị cắt bớt. Bạn hãy mở lại đúng đường link đã được gửi.'); }
     try { ve(JSON.parse(new TextDecoder().decode(th))); } catch (e) { loi('Danh sách bị lỗi. Bạn báo lại cho người gửi link.'); }
   })();
 })();
