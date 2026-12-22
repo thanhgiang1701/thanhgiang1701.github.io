@@ -93,7 +93,7 @@ window.THIEP = {
   // Nơi nhận câu trả lời của khách: biểu mẫu Google "Xác nhận tham dự (thiệp cưới)"
   form: {
     url: "https://docs.google.com/forms/d/e/1FAIpQLSchmUtges9kiCWQmJcE5y9pzpDT7kLjMTf0d65Tk1g6sHnaCg/formResponse",
-    o: { ma: "entry.773882589", ten: "entry.508844308", thamDu: "entry.396224421", soNguoi: "entry.529477690", loiNhan: "entry.2013279298" }
+    o: { ma: "entry.773882589", ten: "entry.508844308", thamDu: "entry.396224421", soNguoi: "entry.529477690", loiNhan: "entry.2013279298", nguon: "entry.5110789" }
   }
 };
 // Bảng tên khách cho link ngắn (?8 ký tự). Mỗi dòng đã được khoá bằng chính 8 ký tự trong link của khách đó,
@@ -635,6 +635,8 @@ html.xem-thu{--day:46px}
     var f = T.form || {}, o = f.o || {}, b = new URLSearchParams();
     b.append(o.ma, d.ma || ''); b.append(o.ten, sach(d.ten)); b.append(o.thamDu, d.thamDu === 'co' ? 'Có' : 'Không');
     b.append(o.soNguoi, String(d.soNguoi)); b.append(o.loiNhan, sach(d.loiNhan || ''));
+    // Nguồn thiệp: khách trả lời từ bản thiệp nào (bản phụ huynh nhà trai / nhà gái mời, hay bản chú rể / cô dâu mời)
+    if (o.nguon) b.append(o.nguon, BAN === 'bm' ? (TT === 'chure' ? 'Phụ huynh nhà trai' : 'Phụ huynh nhà gái') : (TT === 'chure' ? 'Chú rể' : 'Cô dâu'));
     // Google không cho trang ngoài đọc kết quả, nên chỉ biết được yêu cầu đã đi hay bị lỗi mạng
     return fetch(f.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: b.toString() });
   }
