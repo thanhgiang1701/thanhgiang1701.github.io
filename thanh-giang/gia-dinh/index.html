@@ -144,6 +144,7 @@ window.KHACH = {"a6d0e5888580":"G2vEHTRow2RwNUymsZSs8-mBOJqddNzVnvRY9JOy0Vs03dLn
 .bia-moi{position:relative;z-index:1;margin-bottom:calc(max(5vh,26px) + var(--day,0px));text-align:center}
 .khach{min-height:2.2em;margin:2px auto 0;padding:0 6px 6px;border-bottom:1.5px dotted var(--chu-nhat);font:400 20px/1.75 var(--f-tay);color:#2E2E2E;overflow-wrap:anywhere;text-transform:none;letter-spacing:0}
 .khach>span{display:inline-block;text-wrap:balance;animation:viet 1.6s .5s cubic-bezier(.4,0,.2,1) both}
+.khach .lien{white-space:nowrap}
 @keyframes viet{from{-webkit-clip-path:inset(-60% 100% -60% 0);clip-path:inset(-60% 100% -60% 0)}to{-webkit-clip-path:inset(-60% -4% -60% 0);clip-path:inset(-60% -4% -60% 0)}}
 .nut{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border:1px solid var(--do);border-radius:1px;background:var(--do);color:#fff;font:700 12px/1 var(--f-chu);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .nut:hover{background:var(--do-dam)}
@@ -597,19 +598,32 @@ html.xem-thu{--day:46px}
       });
     });
   }
+  // Tên dài phải xuống hai dòng (máy nhỏ, cỡ chữ to): chỉ cho ngắt trước chữ "và …" cuối cùng ("… Linh - Ngọc" / "và các cháu"),
+  // không để trình duyệt cắt đôi tên ("… Linh -" / "Ngọc và các cháu"). Cách làm: phần trước "và" và phần từ "và" trở đi, mỗi phần nằm trong một thẻ không cho ngắt dòng.
+  // (Dùng dấu cách không ngắt thì chưa đủ: trình duyệt vẫn được ngắt ngay sau dấu gạch nối.)
+  function ngatKhach(s, t) {
+    var i = t.lastIndexOf(' và '), a, b;
+    if (i <= 0) { s.textContent = t; return; }
+    a = document.createElement('span'); b = document.createElement('span'); a.className = b.className = 'lien';
+    a.textContent = t.slice(0, i); b.textContent = t.slice(i + 1);
+    s.textContent = ''; s.appendChild(a); s.appendChild(document.createTextNode(' ')); s.appendChild(b);
+  }
   function vuaKhach() {
     $$('[data-khach]').forEach(function (el) {
-      var s = el.firstElementChild, c = +el.getAttribute('data-lon') || 21, rong = el.clientWidth - 12;
+      var s = el.firstElementChild, c = +el.getAttribute('data-lon') || 21, rong = el.clientWidth - 12, goc = el.getAttribute('data-khach-goc');
       if (rong <= 0) return;
+      if (goc != null) ngatKhach(s, goc);
       s.style.whiteSpace = 'nowrap'; el.style.fontSize = c + 'px';
       while (c > 14 && s.getBoundingClientRect().width > rong - 1) { c -= 0.5; el.style.fontSize = c + 'px'; }
       s.style.whiteSpace = '';
+      // Phần đứng trước "và" mà vẫn rộng hơn khung thì trả về dấu cách thường, để trình duyệt tự ngắt chứ không tràn ra ngoài
+      if (goc != null && s.getBoundingClientRect().width > rong + 0.5) s.textContent = goc;
     });
   }
   function datKhach(ten, loiMoi) {
     K.ten = gon(ten, 80); if (loiMoi != null) K.loiMoi = gon(loiMoi, 60);
     var hien = K.ten || T.khachMacDinh || '';
-    $$('[data-khach]').forEach(function (el) { el.firstElementChild.textContent = hien; });
+    $$('[data-khach]').forEach(function (el) { el.setAttribute('data-khach-goc', hien); el.firstElementChild.textContent = hien; });
     vuaKhach();
     set('[data-loi-moi]', K.loiMoi || T.loiMoi || 'Trân trọng kính mời');
     var o = $('#hd-ten'); if (o && !o.getAttribute('data-sua')) o.value = K.ten;
